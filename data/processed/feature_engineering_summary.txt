@@ -1,0 +1,29 @@
+COVID-19 Dataset Feature Engineering Summary
+==================================================
+
+Original Features: 37
+Selected Features: 15
+PCA Components: 7
+Interaction Features: 0
+Risk Features: 4
+
+Selected Features:
+1. DATE_DIED
+2. INTUBED
+3. PATIENT_TYPE
+4. AGE
+5. PNEUMONIA
+6. PREGNANT
+7. SEX
+8. HIPERTENSION
+9. USMER
+10. DIABETES
+11. INMSUPR
+12. OTHER_DISEASE
+13. ASTHMA
+14. MEDICAL_UNIT
+15. COPD
+
+PCA Analysis:
+Components: 7
+Total Variance Explained: 97.24%

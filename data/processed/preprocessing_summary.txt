@@ -1,0 +1,33 @@
+COVID-19 Dataset Preprocessing Summary
+==================================================
+
+Original Shape: (199999, 21)
+Final Shape: (74409, 25)
+Rows Removed: 125590
+Columns Removed: -4
+
+Preprocessing Steps Applied:
+1. Created DIED binary variable from DATE_DIED
+2. Replaced special missing value codes with NaN
+3. Imputed numeric columns with median: ['USMER', 'MEDICAL_UNIT', 'SEX', 'PATIENT_TYPE', 'INTUBED', 'PNEUMONIA', 'AGE', 'PREGNANT', 'DIABETES', 'COPD', 'ASTHMA', 'INMSUPR', 'HIPERTENSION', 'OTHER_DISEASE', 'CARDIOVASCULAR', 'OBESITY', 'RENAL_CHRONIC', 'TOBACCO', 'CLASIFFICATION_FINAL', 'ICU', 'DIED']
+4. Imputed categorical columns with mode: ['DATE_DIED']
+5. Removed 125590 duplicate rows
+6. Label encoded categorical columns: ['DATE_DIED']
+7. Scaled numeric columns using standard scaling: ['USMER', 'MEDICAL_UNIT', 'SEX', 'PATIENT_TYPE', 'DATE_DIED', 'INTUBED', 'PNEUMONIA', 'AGE', 'PREGNANT', 'DIABETES', 'COPD', 'ASTHMA', 'INMSUPR', 'HIPERTENSION', 'OTHER_DISEASE', 'CARDIOVASCULAR', 'OBESITY', 'RENAL_CHRONIC', 'TOBACCO', 'CLASIFFICATION_FINAL', 'ICU', 'DIED']
+8. Capped 9198 outliers in MEDICAL_UNIT using iqr method
+9. Capped 1776 outliers in DATE_DIED using iqr method
+10. Capped 1769 outliers in PNEUMONIA using iqr method
+11. Capped 933 outliers in AGE using iqr method
+12. Capped 4293 outliers in COPD using iqr method
+13. Capped 4170 outliers in ASTHMA using iqr method
+14. Capped 3600 outliers in INMSUPR using iqr method
+15. Capped 7612 outliers in OTHER_DISEASE using iqr method
+16. Capped 4947 outliers in CARDIOVASCULAR using iqr method
+17. Capped 6199 outliers in RENAL_CHRONIC using iqr method
+18. Capped 9035 outliers in TOBACCO using iqr method
+19. Created COMORBIDITY_COUNT from 10 conditions
+20. Created RISK_SCORE combining age and comorbidities
+21. Final cleanup: filled remaining NaN values
+
+Label Encoders: ['DATE_DIED']
+Scalers: ['standard']

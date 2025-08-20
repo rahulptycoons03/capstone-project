@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVID-19 Data Analysis Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        .dashboard-card {
+            transition: transform 0.2s;
+        }
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .metric-card h3 {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">🦠 COVID-19 Data Analysis</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#overview">Overview</a>
+                <a class="nav-link" href="#analysis">Analysis</a>
+                <a class="nav-link" href="#models">Models</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <!-- Header Section -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card dashboard-card">
+                    <div class="card-body text-center">
+                        <h1 class="card-title">COVID-19 Patient Outcome Prediction</h1>
+                        <p class="card-text">Advanced machine learning analysis of COVID-19 patient data to predict outcomes and identify risk factors</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="row mb-4" id="overview">
+            <div class="col-md-3">
+                <div class="card metric-card dashboard-card">
+                    <div class="card-body text-center">
+                        <h3 id="total-patients">-</h3>
+                        <p>Total Patients</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card metric-card dashboard-card">
+                    <div class="card-body text-center">
+                        <h3 id="mortality-rate">-</h3>
+                        <p>Mortality Rate (%)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card metric-card dashboard-card">
+                    <div class="card-body text-center">
+                        <h3 id="best-model-score">-</h3>
+                        <p>Best Model F1-Score</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card metric-card dashboard-card">
+                    <div class="card-body text-center">
+                        <h3 id="total-features">-</h3>
+                        <p>Total Features</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Overview -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card dashboard-card">
+                    <div class="card-header">
+                        <h5>Dataset Overview</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="data-overview-chart"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card dashboard-card">
+                    <div class="card-header">
+                        <h5>Comorbidity Analysis</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="comorbidity-chart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Age Distribution -->
+        <div class="row mb-4" id="analysis">
+            <div class="col-12">
+                <div class="card dashboard-card">
+                    <div class="card-header">
+                        <h5>Patient Age Distribution</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="age-distribution-chart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Performance -->
+        <div class="row mb-4" id="models">
+            <div class="col-md-6">
+                <div class="card dashboard-card">
+                    <div class="card-header">
+                        <h5>Model Performance Comparison</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="model-performance-chart"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card dashboard-card">
+                    <div class="card-header">
+                        <h5>Feature Importance</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="feature-importance-chart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Details -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card dashboard-card">
+                    <div class="card-header">
+                        <h5>Model Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="model-table">
+                                <thead>
+                                    <tr>
+                                        <th>Model</th>
+                                        <th>Accuracy</th>
+                                        <th>Precision</th>
+                                        <th>Recall</th>
+                                        <th>F1-Score</th>
+                                        <th>AUC</th>
+                                        <th>Training Time (s)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Model data will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load dashboard data when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboardData();
+        });
+
+        async function loadDashboardData() {
+            try {
+                // Load data summary
+                const dataSummary = await fetch('/api/data_summary').then(r => r.json());
+                updateMetrics(dataSummary);
+                
+                // Load mortality data
+                const mortalityData = await fetch('/api/mortality_analysis').then(r => r.json());
+                updateMortalityMetrics(mortalityData);
+                
+                // Load model comparison
+                const modelData = await fetch('/api/model_comparison').then(r => r.json());
+                updateModelMetrics(modelData);
+                createModelPerformanceChart(modelData);
+                populateModelTable(modelData);
+                
+                // Load feature importance
+                const featureData = await fetch('/api/feature_importance').then(r => r.json());
+                createFeatureImportanceChart(featureData);
+                
+                // Load age distribution
+                const ageData = await fetch('/api/age_distribution').then(r => r.json());
+                createAgeDistributionChart(ageData);
+                
+                // Load comorbidity data
+                const comorbidityData = await fetch('/api/comorbidity_analysis').then(r => r.json());
+                createComorbidityChart(comorbidityData);
+                
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+            }
+        }
+
+        function updateMetrics(dataSummary) {
+            document.getElementById('total-patients').textContent = dataSummary.shape[0].toLocaleString();
+            document.getElementById('total-features').textContent = dataSummary.shape[1];
+        }
+
+        function updateMortalityMetrics(mortalityData) {
+            document.getElementById('mortality-rate').textContent = mortalityData.mortality_rate.toFixed(1);
+        }
+
+        function updateModelMetrics(modelData) {
+            const bestModelIndex = modelData.f1_score.indexOf(Math.max(...modelData.f1_score));
+            const bestScore = modelData.f1_score[bestModelIndex];
+            document.getElementById('best-model-score').textContent = bestScore.toFixed(3);
+        }
+
+        function createModelPerformanceChart(modelData) {
+            const trace = {
+                x: modelData.models,
+                y: modelData.f1_score,
+                type: 'bar',
+                marker: {
+                    color: 'rgba(102, 126, 234, 0.8)'
+                }
+            };
+
+            const layout = {
+                title: 'Model F1-Score Comparison',
+                xaxis: { title: 'Models' },
+                yaxis: { title: 'F1-Score' },
+                height: 400
+            };
+
+            Plotly.newPlot('model-performance-chart', [trace], layout);
+        }
+
+        function createFeatureImportanceChart(featureData) {
+            if (featureData.error) return;
+
+            const trace = {
+                x: featureData.scores,
+                y: featureData.features,
+                type: 'bar',
+                orientation: 'h',
+                marker: {
+                    color: 'rgba(118, 75, 162, 0.8)'
+                }
+            };
+
+            const layout = {
+                title: 'Top 15 Feature Importance Scores',
+                xaxis: { title: 'Importance Score' },
+                yaxis: { title: 'Features' },
+                height: 400
+            };
+
+            Plotly.newPlot('feature-importance-chart', [trace], layout);
+        }
+
+        function createAgeDistributionChart(ageData) {
+            if (ageData.error) return;
+
+            const trace = {
+                x: ageData.bins,
+                y: ageData.histogram,
+                type: 'bar',
+                marker: {
+                    color: 'rgba(102, 126, 234, 0.6)'
+                }
+            };
+
+            const layout = {
+                title: 'Patient Age Distribution',
+                xaxis: { title: 'Age' },
+                yaxis: { title: 'Number of Patients' },
+                height: 400,
+                annotations: [{
+                    text: `Mean: ${ageData.mean.toFixed(1)} | Median: ${ageData.median.toFixed(1)}`,
+                    showarrow: false,
+                    xref: 'paper',
+                    yref: 'paper',
+                    x: 0.5,
+                    y: 1.1
+                }]
+            };
+
+            Plotly.newPlot('age-distribution-chart', [trace], layout);
+        }
+
+        function createComorbidityChart(comorbidityData) {
+            if (comorbidityData.error) return;
+
+            const trace = {
+                x: comorbidityData.conditions,
+                y: comorbidityData.counts,
+                type: 'bar',
+                marker: {
+                    color: 'rgba(118, 75, 162, 0.8)'
+                }
+            };
+
+            const layout = {
+                title: 'Comorbidity Prevalence',
+                xaxis: { title: 'Medical Conditions' },
+                yaxis: { title: 'Number of Patients' },
+                height: 400
+            };
+
+            Plotly.newPlot('comorbidity-chart', [trace], layout);
+        }
+
+        function populateModelTable(modelData) {
+            const tbody = document.querySelector('#model-table tbody');
+            tbody.innerHTML = '';
+
+            for (let i = 0; i < modelData.models.length; i++) {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${modelData.models[i]}</td>
+                    <td>${modelData.accuracy[i].toFixed(4)}</td>
+                    <td>${modelData.precision[i].toFixed(4)}</td>
+                    <td>${modelData.recall[i].toFixed(4)}</td>
+                    <td>${modelData.f1_score[i].toFixed(4)}</td>
+                    <td>${modelData.auc[i] ? modelData.auc[i].toFixed(4) : 'N/A'}</td>
+                    <td>${modelData.training_time[i].toFixed(2)}</td>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
